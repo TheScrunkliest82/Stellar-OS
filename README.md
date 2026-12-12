@@ -1,7 +1,7 @@
 <div align="center">
     <img src="https://raw.githubusercontent.com/UseInterstellar/Interstellar/main/.github/branding/in.png">
     <p>Serving over 15 million users since 2022.<p>
-    <p>Interstellar is a web proxy with a Clean and Sleek UI and easy to use menus. Our goal is to provide the best user experience to everyone.</p>
+    <p>Interstellar powers StellarOS, a customizable browser desktop with everyday tools and Stellar Surf, its built-in proxied browser.</p>
 </div>
 
 ![inpreview](https://github.com/UseInterstellar/Interstellar/assets/89202835/2669efed-5186-4932-83c4-725acae60bd2)
@@ -13,6 +13,10 @@
 
 ## Features
 
+- StellarOS desktop with a dock, app launcher, and movable windows
+- Built-in Notes, Calculator, Calendar, Paint, Text Editor, and Coding Software
+- Local desktop customization, uploaded wallpapers, and app data storage
+- Stellar Surf, an Interstellar-powered browser and web-app catalog
 - About:Blank Cloaking
 - Tab Cloaking
 - Wide collection of apps & games

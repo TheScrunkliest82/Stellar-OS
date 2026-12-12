@@ -1,0 +1,1039 @@
+:root {
+   --stellar-accent: #8b7bff;
+   --stellar-bar: rgba(15, 17, 26, 0.62);
+   --stellar-glass: rgba(24, 27, 40, 0.82);
+   --stellar-glass-strong: rgba(22, 24, 35, 0.95);
+   --stellar-line: rgba(255, 255, 255, 0.13);
+   --stellar-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+}
+
+html,
+body.stellar-body {
+   width: 100%;
+   height: 100%;
+   min-height: 100%;
+   overflow: hidden;
+}
+
+body.stellar-body {
+   --background: #11131c;
+   --text: #f7f6ff;
+   --text-muted: #c1c0d0;
+   --text-faint: #8a899a;
+   margin: 0;
+   color: var(--text);
+   background-color: var(--background);
+   background-image: radial-gradient(ellipse at 18% 82%, rgba(35, 82, 126, 0.46), transparent 42%), radial-gradient(ellipse at 78% 18%, rgba(103, 56, 149, 0.43), transparent 38%), linear-gradient(135deg, #101623, #19152b 55%, #10151f);
+   background-position: center;
+   background-size: cover;
+   -webkit-font-smoothing: antialiased;
+}
+
+body.stellar-body::before {
+   display: none;
+}
+
+button,
+input,
+textarea,
+select {
+   font: inherit;
+}
+
+button {
+   color: inherit;
+}
+
+.system-bar {
+   position: fixed;
+   z-index: 20;
+   inset: 0 0 auto;
+   height: 36px;
+   display: flex;
+   align-items: center;
+   gap: 16px;
+   padding: 0 16px;
+   background: var(--stellar-bar);
+   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+   backdrop-filter: blur(22px);
+   -webkit-backdrop-filter: blur(22px);
+   font-size: 13px;
+}
+
+.system-brand,
+.system-active-app,
+.system-status,
+.system-status-item {
+   display: flex;
+   align-items: center;
+}
+
+.system-brand {
+   gap: 9px;
+   padding: 0;
+   border: 0;
+   background: none;
+   cursor: pointer;
+}
+
+.system-brand strong {
+   letter-spacing: 0.01em;
+}
+
+.stellar-mark {
+   width: 21px;
+   height: 21px;
+   display: grid;
+   place-items: center;
+   color: white;
+   background: linear-gradient(135deg, var(--stellar-accent), #55c5ff);
+   border-radius: 8px;
+   box-shadow: 0 4px 14px color-mix(in srgb, var(--stellar-accent) 48%, transparent);
+   font-size: 12px;
+}
+
+.system-active-app {
+   color: var(--text-muted);
+   font-weight: 600;
+}
+
+.system-status {
+   gap: 17px;
+   margin-left: auto;
+}
+
+.system-status-item {
+   gap: 7px;
+   color: var(--text-muted);
+}
+
+#system-clock {
+   color: var(--text);
+   font-variant-numeric: tabular-nums;
+}
+
+.desktop {
+   position: fixed;
+   inset: 36px 0 0;
+   overflow: hidden;
+}
+
+.desktop-welcome {
+   position: absolute;
+   top: clamp(42px, 12vh, 132px);
+   left: 50%;
+   width: min(620px, calc(100% - 40px));
+   transform: translateX(-50%);
+   text-align: center;
+   pointer-events: none;
+}
+
+.desktop-welcome > * {
+   pointer-events: auto;
+}
+
+.eyebrow {
+   margin: 0 0 10px;
+   color: #c8c0ff;
+   font-size: 10px;
+   font-weight: 800;
+   letter-spacing: 0.16em;
+}
+
+.desktop-welcome h1 {
+   margin: 0;
+   font-size: clamp(28px, 4vw, 48px);
+   font-weight: 650;
+   letter-spacing: -0.045em;
+}
+
+.desktop-welcome h1 span {
+   background: linear-gradient(90deg, #b8afff, #77d8ff);
+   -webkit-background-clip: text;
+   background-clip: text;
+   color: transparent;
+}
+
+.desktop-welcome > p:not(.eyebrow) {
+   margin: 12px 0 22px;
+   color: var(--text-muted);
+   font-size: 15px;
+}
+
+.desktop-search {
+   width: min(340px, 100%);
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   margin: 0 auto;
+   padding: 10px 12px;
+   color: var(--text-muted);
+   background: rgba(255, 255, 255, 0.1);
+   border: 1px solid var(--stellar-line);
+   border-radius: 13px;
+   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+   cursor: pointer;
+   text-align: left;
+   transition:
+      background 160ms ease,
+      transform 160ms ease;
+}
+
+.desktop-search:hover {
+   background: rgba(255, 255, 255, 0.15);
+   transform: translateY(-2px);
+}
+
+.desktop-search kbd {
+   margin-left: auto;
+   padding: 3px 6px;
+   color: #d7d4e5;
+   background: rgba(0, 0, 0, 0.2);
+   border: 1px solid var(--stellar-line);
+   border-radius: 5px;
+   font-size: 10px;
+}
+
+.desktop-shortcuts {
+   position: absolute;
+   top: 24px;
+   left: 22px;
+   display: grid;
+   grid-template-columns: repeat(2, 70px);
+   gap: 9px;
+   z-index: 1;
+}
+
+.desktop-shortcut {
+   width: 70px;
+   display: grid;
+   justify-items: center;
+   gap: 6px;
+   padding: 6px 3px;
+   background: none;
+   border: 1px solid transparent;
+   border-radius: 12px;
+   cursor: pointer;
+   text-align: center;
+}
+
+.desktop-shortcut:hover,
+.desktop-shortcut:focus-visible {
+   background: rgba(255, 255, 255, 0.11);
+   border-color: var(--stellar-line);
+   outline: none;
+}
+
+.app-glyph {
+   position: relative;
+   width: 42px;
+   height: 42px;
+   display: grid;
+   place-items: center;
+   color: white;
+   background: linear-gradient(145deg, var(--glyph-from), var(--glyph-to));
+   border: 0;
+   border-radius: 10px;
+   box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.3),
+      0 2px 6px rgba(0, 0, 0, 0.2);
+   font-size: 18px;
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+}
+
+.desktop-shortcut .app-glyph {
+   width: 36px;
+   height: 36px;
+   font-size: 15px;
+}
+
+.stellar-app-icon {
+   width: 21px;
+   height: 21px;
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 1.7;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+}
+
+.desktop-shortcut .stellar-app-icon {
+   width: 25px;
+   height: 25px;
+}
+
+.desktop-shortcut > span:last-child {
+   max-width: 100%;
+   color: white;
+   font-size: 10px;
+   line-height: 1.25;
+   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.window-layer {
+   position: absolute;
+   z-index: 2;
+   inset: 0;
+   pointer-events: none;
+}
+
+.stellar-window {
+   position: absolute;
+   width: min(680px, calc(100vw - 32px));
+   height: min(480px, calc(100% - 24px));
+   min-width: min(320px, calc(100vw - 20px));
+   min-height: 240px;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   pointer-events: auto;
+   background: var(--stellar-glass-strong);
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   border-radius: 15px;
+   box-shadow: var(--stellar-shadow);
+   backdrop-filter: blur(24px);
+   -webkit-backdrop-filter: blur(24px);
+}
+
+.stellar-window.is-maximized {
+   box-sizing: border-box;
+   max-width: none;
+   max-height: none;
+   min-width: 0;
+   min-height: 0;
+}
+
+.window-titlebar {
+   height: 38px;
+   min-height: 38px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 0 11px;
+   background: rgba(255, 255, 255, 0.06);
+   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+   cursor: grab;
+   touch-action: none;
+   user-select: none;
+}
+
+.window-titlebar:active {
+   cursor: grabbing;
+}
+
+.window-controls {
+   display: flex;
+   gap: 7px;
+}
+
+.window-control {
+   width: 10px;
+   height: 10px;
+   padding: 0;
+   border: 0;
+   border-radius: 50%;
+   cursor: pointer;
+}
+
+.window-control.close {
+   background: #ff625a;
+}
+.window-control.minimize {
+   background: #ffbe37;
+}
+.window-control.maximize {
+   background: #32c94e;
+}
+
+.window-title {
+   flex: 1;
+   margin-right: 45px;
+   color: #f5f4fb;
+   font-size: 12px;
+   font-weight: 650;
+   text-align: center;
+}
+
+.window-content {
+   flex: 1;
+   min-height: 0;
+   overflow: auto;
+   color: #f5f4fb;
+}
+
+.window-content.browser-content {
+   display: flex;
+   flex-direction: column;
+   min-width: 0;
+   overflow: hidden;
+}
+
+.browser-frame {
+   flex: 1;
+   width: 100%;
+   height: 100%;
+   min-width: 0;
+   min-height: 0;
+   display: block;
+   border: 0;
+   background: #11131c;
+}
+
+.app-padding {
+   height: 100%;
+   box-sizing: border-box;
+   padding: 16px;
+}
+
+.app-toolbar {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 9px;
+   margin-bottom: 14px;
+}
+
+.app-toolbar h3 {
+   flex: 1;
+   margin: 0;
+   font-size: 16px;
+}
+
+.stellar-button,
+.app-toolbar button,
+.calendar-controls button {
+   padding: 8px 11px;
+   color: #fff;
+   background: rgba(255, 255, 255, 0.1);
+   border: 1px solid var(--stellar-line);
+   border-radius: 8px;
+   cursor: pointer;
+}
+
+.stellar-button:hover,
+.app-toolbar button:hover,
+.calendar-controls button:hover {
+   background: rgba(255, 255, 255, 0.17);
+}
+
+.local-editor,
+.code-editor {
+   width: 100%;
+   height: calc(100% - 42px);
+   box-sizing: border-box;
+   resize: none;
+   padding: 13px;
+   color: #f0effa;
+   background: rgba(8, 10, 17, 0.55);
+   border: 1px solid var(--stellar-line);
+   border-radius: 10px;
+   outline: none;
+   font:
+      13px / 1.55 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace;
+}
+
+.local-editor:focus,
+.code-editor:focus {
+   border-color: var(--stellar-accent);
+}
+
+.app-status {
+   margin: 9px 2px 0;
+   color: var(--text-faint);
+   font-size: 11px;
+}
+
+.calculator {
+   width: min(310px, 100%);
+   margin: 6px auto;
+}
+
+.calculator-display {
+   width: 100%;
+   box-sizing: border-box;
+   margin-bottom: 12px;
+   padding: 13px;
+   color: #fff;
+   background: rgba(0, 0, 0, 0.26);
+   border: 1px solid var(--stellar-line);
+   border-radius: 11px;
+   text-align: right;
+   font-size: 23px;
+}
+
+.calculator-keys {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 8px;
+}
+
+.calculator-keys button {
+   min-height: 44px;
+   color: #f9f8ff;
+   background: rgba(255, 255, 255, 0.1);
+   border: 1px solid transparent;
+   border-radius: 10px;
+   cursor: pointer;
+   font-size: 15px;
+}
+
+.calculator-keys button:hover {
+   background: rgba(255, 255, 255, 0.18);
+}
+
+.calculator-keys button.operator,
+.calculator-keys button.equals {
+   background: color-mix(in srgb, var(--stellar-accent) 65%, #232333);
+}
+
+.calendar-app {
+   display: grid;
+   grid-template-columns: minmax(230px, 1fr) minmax(180px, 0.8fr);
+   gap: 20px;
+}
+
+.calendar-controls {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin-bottom: 10px;
+}
+
+.calendar-controls h3 {
+   margin: 0;
+}
+
+.calendar-grid {
+   display: grid;
+   grid-template-columns: repeat(7, 1fr);
+   gap: 4px;
+}
+
+.calendar-day-name,
+.calendar-day {
+   display: grid;
+   min-height: 29px;
+   place-items: center;
+   border-radius: 7px;
+   font-size: 12px;
+}
+
+.calendar-day-name {
+   color: var(--text-faint);
+   font-weight: 700;
+}
+
+.calendar-day {
+   color: #ededf6;
+   background: rgba(255, 255, 255, 0.055);
+}
+
+.calendar-day.today {
+   background: var(--stellar-accent);
+}
+
+.calendar-events {
+   display: grid;
+   align-content: start;
+   gap: 8px;
+}
+
+.calendar-events h4 {
+   margin: 2px 0 5px;
+}
+
+.calendar-event {
+   padding: 9px;
+   background: rgba(255, 255, 255, 0.08);
+   border-left: 3px solid var(--stellar-accent);
+   border-radius: 7px;
+   font-size: 12px;
+}
+
+.calendar-add {
+   display: grid;
+   gap: 8px;
+   margin-top: 12px;
+}
+
+.calendar-add input,
+.settings-row select,
+.settings-row input {
+   max-width: 100%;
+   box-sizing: border-box;
+   padding: 9px 10px;
+   color: #fff;
+   background: rgba(0, 0, 0, 0.25);
+   border: 1px solid var(--stellar-line);
+   border-radius: 8px;
+}
+
+.calendar-add input[type="date"]::-webkit-calendar-picker-indicator {
+   filter: invert(1);
+}
+
+.paint-controls {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 10px;
+}
+
+.paint-canvas-wrap {
+   height: calc(100% - 78px);
+   overflow: auto;
+   background: white;
+   border-radius: 10px;
+}
+
+.paint-canvas {
+   display: block;
+   width: 100%;
+   min-height: 250px;
+   touch-action: none;
+   cursor: crosshair;
+}
+
+.coding-layout {
+   height: calc(100% - 42px);
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 12px;
+}
+
+.code-editor {
+   height: 100%;
+}
+
+.code-preview {
+   width: 100%;
+   height: 100%;
+   background: white;
+   border: 0;
+   border-radius: 10px;
+}
+
+.settings-list {
+   display: grid;
+   gap: 12px;
+   max-width: 480px;
+}
+
+.settings-row {
+   display: grid;
+   grid-template-columns: 1fr minmax(130px, 190px);
+   align-items: center;
+   gap: 12px;
+   padding: 12px;
+   background: rgba(255, 255, 255, 0.06);
+   border: 1px solid rgba(255, 255, 255, 0.08);
+   border-radius: 10px;
+}
+
+.settings-row input[type="file"] {
+   min-width: 0;
+   padding: 6px;
+   font-size: 10px;
+}
+
+.settings-row input[type="file"]::file-selector-button {
+   margin-right: 7px;
+   padding: 5px 7px;
+   color: white;
+   background: rgba(139, 123, 255, 0.35);
+   border: 0;
+   border-radius: 6px;
+   cursor: pointer;
+}
+
+.settings-action {
+   justify-self: start;
+   padding: 8px 11px;
+   color: var(--text-muted);
+   background: rgba(255, 255, 255, 0.06);
+   border: 1px solid var(--stellar-line);
+   border-radius: 8px;
+   cursor: pointer;
+}
+
+.settings-action:hover {
+   color: var(--text);
+   background: rgba(255, 255, 255, 0.12);
+}
+
+.catalog-search {
+   width: 100%;
+   box-sizing: border-box;
+   margin-bottom: 14px;
+   padding: 11px 12px;
+   color: #fff;
+   background: rgba(0, 0, 0, 0.25);
+   border: 1px solid var(--stellar-line);
+   border-radius: 9px;
+}
+
+.catalog-grid,
+.launcher-apps {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+   gap: 12px;
+}
+
+.catalog-item,
+.launcher-item {
+   display: grid;
+   justify-items: center;
+   gap: 7px;
+   padding: 9px 6px;
+   color: inherit;
+   background: rgba(255, 255, 255, 0.055);
+   border: 1px solid transparent;
+   border-radius: 12px;
+   cursor: pointer;
+   text-align: center;
+}
+
+.catalog-item:hover,
+.launcher-item:hover,
+.launcher-item:focus-visible {
+   background: rgba(255, 255, 255, 0.12);
+   border-color: var(--stellar-line);
+   outline: none;
+}
+
+.catalog-item span:last-child,
+.launcher-item span:last-child {
+   font-size: 10px;
+   line-height: 1.3;
+}
+
+.catalog-item,
+.launcher-item,
+.desktop-shortcut,
+.dock-item {
+   cursor: pointer;
+}
+
+.catalog-item .catalog-app-glyph {
+   background: transparent;
+}
+
+.catalog-app-icon {
+   width: 32px;
+   height: 32px;
+   object-fit: contain;
+   pointer-events: none;
+}
+
+.catalog-link-indicator {
+   position: absolute;
+   right: -3px;
+   bottom: -3px;
+   width: 15px;
+   height: 15px;
+   display: grid;
+   place-items: center;
+   color: white;
+   background: var(--stellar-accent);
+   border: 1px solid rgba(255, 255, 255, 0.38);
+   border-radius: 50%;
+   font-size: 8px;
+}
+
+.catalog-link-indicator .stellar-app-icon {
+   width: 9px;
+   height: 9px;
+   stroke-width: 2;
+}
+
+.dock {
+   position: fixed;
+   z-index: 20;
+   bottom: 10px;
+   left: 50%;
+   max-width: calc(100vw - 24px);
+   display: flex;
+   align-items: end;
+   gap: 6px;
+   padding: 7px 9px;
+   background: var(--stellar-glass);
+   border: 1px solid var(--stellar-line);
+   border-radius: 20px;
+   box-shadow: 0 12px 38px rgba(0, 0, 0, 0.34);
+   transform: translateX(-50%);
+   backdrop-filter: blur(26px);
+   -webkit-backdrop-filter: blur(26px);
+}
+
+.dock-item {
+   position: relative;
+   width: 42px;
+   height: 45px;
+   display: grid;
+   align-content: center;
+   justify-items: center;
+   gap: 3px;
+   padding: 0;
+   background: none;
+   border: 0;
+   cursor: pointer;
+   transition: transform 140ms ease;
+}
+
+.dock-item > span:last-child {
+   font-size: 8px;
+   line-height: 1;
+}
+
+.dock-item:hover {
+   transform: translateY(-7px) scale(1.09);
+}
+
+.dock-item .app-glyph {
+   width: 36px;
+   height: 36px;
+   border-radius: 11px;
+   font-size: 16px;
+}
+
+.dock-item.is-open::after {
+   position: absolute;
+   bottom: -3px;
+   width: 4px;
+   height: 4px;
+   content: "";
+   background: #fff;
+   border-radius: 50%;
+}
+
+.dock-divider {
+   width: 1px;
+   height: 38px;
+   margin: 0 2px 4px;
+   background: rgba(255, 255, 255, 0.2);
+}
+
+.launcher-panel {
+   position: fixed;
+   z-index: 30;
+   inset: 48px auto 68px 50%;
+   width: min(560px, calc(100vw - 24px));
+   box-sizing: border-box;
+   padding: 18px;
+   overflow: auto;
+   background: var(--stellar-glass-strong);
+   border: 1px solid var(--stellar-line);
+   border-radius: 20px;
+   box-shadow: var(--stellar-shadow);
+   transform: translateX(-50%);
+   backdrop-filter: blur(28px);
+   -webkit-backdrop-filter: blur(28px);
+}
+
+.launcher-heading {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin-bottom: 18px;
+}
+
+.launcher-heading h2 {
+   margin: 0;
+   font-size: 19px;
+}
+
+.icon-button {
+   width: 30px;
+   height: 30px;
+   color: var(--text-muted);
+   background: rgba(255, 255, 255, 0.08);
+   border: 1px solid var(--stellar-line);
+   border-radius: 9px;
+   cursor: pointer;
+}
+
+.launcher-search {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 16px;
+   padding: 0 12px;
+   background: rgba(255, 255, 255, 0.08);
+   border: 1px solid var(--stellar-line);
+   border-radius: 10px;
+}
+
+.launcher-search input {
+   width: 100%;
+   padding: 10px 0;
+   color: #fff;
+   background: transparent;
+   border: 0;
+   outline: 0;
+   font-size: 14px;
+}
+
+.launcher-search input::placeholder,
+.catalog-search::placeholder {
+   color: var(--text-faint);
+}
+
+.launcher-hint {
+   margin: 16px 0 0;
+   color: var(--text-faint);
+   font-size: 11px;
+   text-align: center;
+}
+
+.empty-state {
+   grid-column: 1 / -1;
+   padding: 24px 12px;
+   color: var(--text-muted);
+   text-align: center;
+}
+
+@media (max-width: 720px) {
+   .system-bar {
+      gap: 12px;
+      padding: 0 12px;
+   }
+
+   .system-active-app,
+   .system-status-item:first-child span {
+      display: none;
+   }
+
+   .system-status {
+      gap: 12px;
+   }
+
+   .desktop-shortcuts {
+      top: 14px;
+      left: 10px;
+      grid-template-columns: repeat(2, 72px);
+      gap: 3px;
+   }
+
+   .desktop-shortcut {
+      width: 62px;
+   }
+
+   .desktop-welcome {
+      top: 20%;
+   }
+
+   .desktop-welcome h1 {
+      font-size: 30px;
+   }
+
+   .desktop-welcome > p:not(.eyebrow) {
+      font-size: 13px;
+   }
+
+   .stellar-window {
+      width: calc(100vw - 16px);
+   }
+
+   .calendar-app {
+      grid-template-columns: 1fr;
+   }
+
+   .calendar-events {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   .calendar-events h4,
+   .calendar-add {
+      grid-column: 1 / -1;
+   }
+
+   .coding-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+   }
+
+   .dock {
+      gap: 3px;
+      padding: 6px;
+   }
+
+   .dock-item {
+      width: 38px;
+   }
+
+   .dock-item .app-glyph {
+      width: 32px;
+      height: 32px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   body.stellar-body * {
+      scroll-behavior: auto;
+      transition-duration: 0.01ms;
+   }
+}
+
+body.stellar-body[data-appearance="light"] {
+   --text: #202338;
+   --text-muted: #565a70;
+   --text-faint: #73778b;
+   --stellar-bar: rgba(248, 249, 255, 0.78);
+   --stellar-glass: rgba(243, 244, 251, 0.82);
+   --stellar-glass-strong: rgba(249, 250, 255, 0.97);
+   --stellar-line: rgba(44, 49, 75, 0.18);
+   --stellar-shadow: 0 24px 70px rgba(32, 38, 67, 0.23);
+}
+
+body.stellar-body[data-appearance="light"] .system-brand,
+body.stellar-body[data-appearance="light"] .system-active-app,
+body.stellar-body[data-appearance="light"] .system-status-item,
+body.stellar-body[data-appearance="light"] #system-clock {
+   color: #24273b;
+}
+
+body.stellar-body[data-appearance="light"] .window-titlebar {
+   background: rgba(224, 227, 240, 0.78);
+   border-bottom-color: rgba(44, 49, 75, 0.13);
+}
+
+body.stellar-body[data-appearance="light"] .window-title,
+body.stellar-body[data-appearance="light"] .window-content {
+   color: #23263a;
+}
+
+body.stellar-body[data-appearance="light"] .local-editor,
+body.stellar-body[data-appearance="light"] .code-editor,
+body.stellar-body[data-appearance="light"] .calculator-display {
+   color: #222538;
+   background: rgba(255, 255, 255, 0.83);
+}
+
+body.stellar-body[data-appearance="light"] .stellar-button,
+body.stellar-body[data-appearance="light"] .app-toolbar button,
+body.stellar-body[data-appearance="light"] .calendar-controls button,
+body.stellar-body[data-appearance="light"] .calculator-keys button,
+body.stellar-body[data-appearance="light"] .settings-row select,
+body.stellar-body[data-appearance="light"] .settings-row input,
+body.stellar-body[data-appearance="light"] .settings-action,
+body.stellar-body[data-appearance="light"] .catalog-search {
+   color: #25283a;
+   background-color: rgba(255, 255, 255, 0.78);
+}
+
+body.stellar-body[data-appearance="light"] .catalog-item,
+body.stellar-body[data-appearance="light"] .calendar-day,
+body.stellar-body[data-appearance="light"] .calendar-event,
+body.stellar-body[data-appearance="light"] .settings-row {
+   color: #25283a;
+   background-color: rgba(50, 57, 91, 0.08);
+}
+
+body.stellar-body[data-appearance="light"] .desktop-shortcut > span:last-child {
+   color: #fff;
+}

@@ -1,41 +1,67 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" id="tab-favicon" href="/assets/media/favicon/thesaurus.png" />
-  <title id="page-title">Synonyms and Antonyms of Words | Thesaurus.com</title>
+  <link rel="icon" id="tab-favicon" href="/assets/media/favicon/main.png" />
+  <title id="page-title">StellarOS</title>
   <link rel="stylesheet" href="/assets/css/global.css" />
-  <link rel="stylesheet" href="/assets/css/home.css" />
-  <link rel="stylesheet" href="/assets/css/nav.css" />
+  <link rel="stylesheet" href="/assets/css/stellar.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="/assets/js/storage.js"></script>
-  <script src="/assets/js/main.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
-<body class="center">
-  <div class="nav-bar"></div>
-  <div class="main">
-    <h1 class="title"></h1>
-    <p id="splash"></p>
-    <div class="search-container">
-      <form id="search-form" method="POST">
-        <input id="input" class="truncate" placeholder="Search or enter a URL" type="text" />
-      </form>
-      <button id="about-blank-button" type="button">Open in about:blank</button>
+<body class="stellar-body">
+  <header class="system-bar">
+    <button class="system-brand" id="system-menu" type="button" aria-label="Open StellarOS launcher">
+      <span class="stellar-mark"><i class="fa-solid fa-star"></i></span>
+      <strong>StellarOS</strong>
+    </button>
+    <div class="system-active-app" id="active-app-label">Desktop</div>
+    <div class="system-status">
+      <span class="system-status-item"><i class="fa-solid fa-wifi"></i><span>Online</span></span>
+      <span class="system-status-item"><i class="fa-solid fa-battery-three-quarters"></i></span>
+      <time id="system-clock"></time>
     </div>
-  </div>
+  </header>
+
+  <main class="desktop" id="desktop" aria-label="StellarOS desktop">
+    <section class="desktop-welcome">
+      <button class="desktop-search" id="desktop-search" type="button">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search apps or the web</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </section>
+    <section class="desktop-shortcuts" id="desktop-shortcuts" aria-label="Favorite apps"></section>
+    <div class="window-layer" id="window-layer"></div>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="App dock"></nav>
+
+  <section class="launcher-panel" id="launcher-panel" aria-label="App launcher" hidden>
+    <div class="launcher-heading">
+      <div>
+        <p class="eyebrow">STELLAROS</p>
+        <h2>App launcher</h2>
+      </div>
+      <button class="icon-button" id="close-launcher" type="button" aria-label="Close launcher"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <label class="launcher-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="launcher-search" type="search" placeholder="Find an app" autocomplete="off" />
+    </label>
+    <div class="launcher-apps" id="launcher-apps"></div>
+    <p class="launcher-hint">Web apps open through the Interstellar browser.</p>
+  </section>
+
   <script src="/assets/js/vendor.js"></script>
-  <script src="assets/js/search.js"></script>
-  <script src="/assets/js/home.js"></script>
-  <script src="./assets/ultraviolet/uv.bundle.js"></script>
-  <script src="./assets/ultraviolet/uv.config.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script src="/assets/ultraviolet/uv.bundle.js"></script>
+  <script src="/assets/ultraviolet/uv.config.js"></script>
   <script src="/assets/scramjet/scramjet.all.js"></script>
   <script src="/assets/scramjet/scramjet.config.js"></script>
-<script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/stellar.js"></script>
 </body>
-
 </html>

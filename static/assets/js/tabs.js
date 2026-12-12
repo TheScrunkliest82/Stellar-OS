@@ -10,11 +10,55 @@ function isScramjetEnabled() {
   return store.get("proxy") === "sj";
 }
 
+let ultravioletWorkerPromise;
+
+function ensureUltravioletWorker() {
+  if (!("serviceWorker" in navigator)) return Promise.reject(new Error("Service workers are unavailable."));
+  if (ultravioletWorkerPromise) return ultravioletWorkerPromise;
+
+  ultravioletWorkerPromise = navigator.serviceWorker
+    .register("../sw.js", { scope: "/uv/" })
+    .then(registration => {
+      const worker = registration.active || registration.waiting || registration.installing;
+      if (!worker) throw new Error("The Ultraviolet service worker did not start.");
+      if (worker.state === "activated") return;
+
+      return new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          worker.removeEventListener("statechange", onStateChange);
+          reject(new Error("The Ultraviolet service worker did not activate."));
+        }, 10000);
+
+        function onStateChange() {
+          if (worker.state === "activated") {
+            clearTimeout(timeout);
+            worker.removeEventListener("statechange", onStateChange);
+            resolve();
+          } else if (worker.state === "redundant") {
+            clearTimeout(timeout);
+            worker.removeEventListener("statechange", onStateChange);
+            reject(new Error("The Ultraviolet service worker failed to activate."));
+          }
+        }
+
+        worker.addEventListener("statechange", onStateChange);
+        onStateChange();
+      });
+    })
+    .catch(error => {
+      ultravioletWorkerPromise = null;
+      throw error;
+    });
+
+  return ultravioletWorkerPromise;
+}
+
 async function encodeProxyUrl(url) {
   if (isScramjetEnabled()) {
-    if (window.__ready) await window.__ready;
+    if (window.__settled) await window.__settled();
     if (window.__urls?.encodeUrl) return window.__urls.encodeUrl(url);
   }
+  await ensureUltravioletWorker();
   return `/uv/${__uv$config.encodeUrl ? __uv$config.encodeUrl(url) : window.encode.xor(url)}`;
 }
 
@@ -59,7 +103,7 @@ const addressBar = (() => {
   let addressEditing = false;
 
   const INTERNAL_PAGES = {
-    home: { route: "/home", title: "New Tab", displayUrl: "interstellar://newtab" },
+    home: { route: "/stellar-surf.html", title: "Stellar Surf", displayUrl: "stellarsurf://home" },
     apps: { route: "/apps", title: "Apps", displayUrl: "interstellar://apps" },
     games: { route: "/games", title: "Games", displayUrl: "interstellar://games" },
     settings: { route: "/settings", title: "Settings", displayUrl: "interstellar://settings" },
@@ -312,7 +356,13 @@ function toggleFullscreen() {
 }
 
 function goHome() {
-  window.location.href = addressBar.INTERNAL_PAGES.home.route;
+  const activeIframe = document.querySelector("#frame-container iframe.active");
+  if (!activeIframe) {
+    console.error("No active iframe found");
+    return;
+  }
+  activeIframe.src = addressBar.INTERNAL_PAGES.home.route;
+  addressBar.setAddress(addressBar.INTERNAL_PAGES.home.displayUrl);
 }
 
 function goBack() {
@@ -335,9 +385,7 @@ function goForward() {
   }
 }
 
-window.addEventListener("load", () => {
-  navigator.serviceWorker.register("../sw.js", { scope: "/uv/" }).catch(err => console.error("[SW] registration failed:", err));
-
+document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("search-form");
   const input = document.getElementById("input");
 
@@ -346,7 +394,11 @@ window.addEventListener("load", () => {
   if (form && input) {
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      await navigateActiveTab(toTargetUrl(input.value));
+      try {
+        await navigateActiveTab(toTargetUrl(input.value));
+      } catch (error) {
+        console.error("Stellar Surf could not navigate to the requested page:", error);
+      }
       input.blur();
     });
   }
@@ -385,10 +437,15 @@ window.addEventListener("load", () => {
 
   window.addEventListener("message", event => {
     const data = event.data;
+    if (event.origin === location.origin && event.source === window.parent && data?.type === "stellar:browser-navigate") {
+      const target = addressBar.stripZeroWidth(String(data.value ?? "")).trim();
+      if (target) navigateActiveTab(toTargetUrl(target)).catch(error => console.error("Stellar Surf could not navigate to the requested page:", error));
+      return;
+    }
     if (event.origin !== location.origin || !data || data.type !== "interstellar:tabs-navigate") return;
     const frame = Array.from(document.querySelectorAll("#frame-container iframe")).find(f => f.contentWindow === event.source);
     if (!frame || !addressBar.stripZeroWidth(String(data.value ?? "")).trim()) return;
-    navigateFrame(frame, toTargetUrl(data.value));
+    navigateFrame(frame, toTargetUrl(data.value)).catch(error => console.error("Stellar Surf could not navigate to the requested page:", error));
   });
 });
 
@@ -400,23 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function syncToggleIcon() {
     tabToggleBtn.title = document.body.classList.contains("tabs-collapsed") ? "Show tabs" : "Hide tabs";
   }
-  function applyTabsLayout() {
-    const vertical = window.store.get("tabsLayout") === "vertical";
-    document.body.classList.toggle("tabs-vertical", vertical);
-    document.getElementById("layout-button").title = vertical ? "Use horizontal tabs" : "Use vertical tabs";
-    syncToggleIcon();
-  }
-  document.getElementById("layout-button")?.addEventListener("click", () => {
-    const next = window.store.get("tabsLayout") === "vertical" ? "horizontal" : "vertical";
-    window.store.set("tabsLayout", next);
-    applyTabsLayout();
-  });
   tabToggleBtn?.addEventListener("click", () => {
     document.body.classList.toggle("tabs-collapsed");
     syncToggleIcon();
   });
-  applyTabsLayout();
-  window.addEventListener("storage", applyTabsLayout);
 
   const addTabButton = document.getElementById("add-tab");
   const tabList = document.getElementById("tab-list");
@@ -614,6 +658,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   createNewTab(takeHandoffUrl());
+  window.parent.postMessage({ type: "stellar:browser-ready" }, location.origin);
 });
 
 if (navigator.userAgent.includes("Chrome")) {

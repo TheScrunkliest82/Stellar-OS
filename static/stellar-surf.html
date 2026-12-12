@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11131c" />
+  <title>Stellar Surf</title>
+  <link rel="stylesheet" href="/assets/css/stellar-surf-home.css" />
+</head>
+<body class="stellar-surf-home">
+  <main class="surf-home">
+    <section class="surf-welcome" aria-labelledby="surf-title">
+      <p class="surf-brand"><span class="surf-mark" aria-hidden="true">✦</span> STELLAR SURF</p>
+      <h1 id="surf-title">Where to next?</h1>
+      <p class="surf-subtitle">A little space to explore the web.</p>
+      <form class="surf-search" id="surf-search">
+        <label class="visually-hidden" for="surf-query">Search the web or enter a URL</label>
+        <span class="surf-search-mark" aria-hidden="true">⌕</span>
+        <input id="surf-query" type="search" placeholder="Search the web or enter a URL" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="surf-links" aria-labelledby="surf-links-title">
+      <div class="surf-section-heading">
+        <h2 id="surf-links-title">Quick links</h2>
+        <span>Pick up where you like</span>
+      </div>
+      <div class="surf-link-grid">
+        <button class="surf-link" type="button" data-url="https://youtube.com">
+          <span class="surf-link-icon surf-icon-video" aria-hidden="true">▶</span>
+          <span>YouTube</span>
+        </button>
+        <button class="surf-link" type="button" data-url="https://wikipedia.org">
+          <span class="surf-link-icon surf-icon-wiki" aria-hidden="true">W</span>
+          <span>Wikipedia</span>
+        </button>
+        <button class="surf-link" type="button" data-url="https://github.com">
+          <span class="surf-link-icon surf-icon-code" aria-hidden="true">&lt;/&gt;</span>
+          <span>GitHub</span>
+        </button>
+        <button class="surf-link" type="button" data-url="https://reddit.com">
+          <span class="surf-link-icon surf-icon-forum" aria-hidden="true">r</span>
+          <span>Reddit</span>
+        </button>
+        <button class="surf-link" type="button" data-url="https://google.com">
+          <span class="surf-link-icon surf-icon-search" aria-hidden="true">G</span>
+          <span>Google</span>
+        </button>
+        <button class="surf-link" type="button" data-url="https://discord.com">
+          <span class="surf-link-icon surf-icon-chat" aria-hidden="true">◉</span>
+          <span>Discord</span>
+        </button>
+      </div>
+    </section>
+    <p class="surf-footnote">Your searches and sites open through Stellar Surf.</p>
+  </main>
+  <script src="/assets/js/stellar-surf-home.js"></script>
+</body>
+</html>
