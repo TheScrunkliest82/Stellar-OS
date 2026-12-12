@@ -12,16 +12,6 @@ Stellar Search - Bypass Web Filters such as Lightspeed
 pnpm start
 ```
 
-## Usage
-
-```HTML, JS, CSS
-// your code here
-```
-
-## Contributing
-
-Contributions are welcome. Please open an issue or a pull request.
-
 ## Licence
 
 MIT
