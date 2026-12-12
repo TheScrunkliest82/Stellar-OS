@@ -2265,7 +2265,7 @@ async function build() {
 
   const mediaMoves = new Map();
   for (const source of await collectFiles(path.join(DIST_DIR, "assets", "media"), () => true)) mediaMoves.set(source, registry.file(path.extname(source)));
-  for (const name of ["favicon.ico", "favicon.png"]) {
+  for (const name of ["favicon.ico", "favicon.png", "favicon.svg"]) {
     const source = path.join(DIST_DIR, name);
     if (await exists(source)) mediaMoves.set(source, registry.file(path.extname(name)));
   }
