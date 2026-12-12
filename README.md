@@ -6,7 +6,7 @@ Stellar OS Includes several apps such as, Paint, Webpage Studio, and Stellar Sea
 
 Stellar Search - Bypass Web Filters such as Lightspeed
 
-## Installation
+## Starting
 
 ```bash
 pnpm start
