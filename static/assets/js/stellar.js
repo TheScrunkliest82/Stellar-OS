@@ -6,24 +6,25 @@ let uploadedWallpaperUrl = null;
 
 const apps = [
   { id: "browser", name: "Stellar Surf", color: ["#50b8dc", "#5668db"] },
-  { id: "notes", name: "Notes", color: ["#ffcf65", "#f39848"] },
+  { id: "wordpad", name: "WordPad", color: ["#ffcf65", "#4773d6"] },
   { id: "calculator", name: "Calculator", color: ["#a98cff", "#6f67d9"] },
   { id: "calendar", name: "Calendar", color: ["#ff777d", "#d34471"] },
   { id: "paint", name: "Paint", color: ["#fc8cbd", "#a855c8"] },
-  { id: "text-editor", name: "Text Editor", color: ["#7fcaff", "#4773d6"] },
+  { id: "pixel-art", name: "Pixel Art", color: ["#65d6c5", "#4773d6"] },
   { id: "code", name: "Webpage Studio", color: ["#63ddb7", "#3b83c7"] },
   { id: "settings", name: "Settings", color: ["#a8b7cc", "#68778e"] },
 ];
 
 const appIconShapes = {
   browser: '<circle cx="12" cy="12" r="9" fill="#fff" stroke="none"/><path d="M12 3a9 9 0 0 0 0 18c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3Zm0 0c2.5 2.4 3.8 5.5 3.8 9S14.5 18.6 12 21" fill="var(--glyph-from)" stroke="none"/><path d="M4 9h16v2H4zm0 4h16v2H4z" fill="var(--glyph-to)" stroke="none"/>',
-  notes: '<path d="M7 3h10l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#fff" stroke="none"/><path d="M8 9h8v1.7H8zm0 4h8v1.7H8zm0 4h5v1.7H8z" fill="var(--glyph-to)" stroke="none"/><path d="M16 3v4h4" fill="var(--glyph-from)" stroke="none"/>',
+  wordpad: '<path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#fff" stroke="none"/><path d="M14 3v5h5" fill="var(--glyph-from)" stroke="none"/><path d="M8 11h8v1.6H8zm0 3.5h8v1.6H8zm0 3.5h5v1.6H8z" fill="var(--glyph-to)" stroke="none"/>',
   calculator: '<rect x="4" y="3" width="16" height="18" rx="3" fill="#fff" stroke="none"/><rect x="7" y="6" width="10" height="4" rx="1" fill="var(--glyph-to)" stroke="none"/><path d="M7 13h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z" fill="var(--glyph-from)" stroke="none"/>',
   calendar:
     '<rect x="3.5" y="5" width="17" height="16" rx="3" fill="#fff" stroke="none"/><path d="M7 3h2v5H7zm8 0h2v5h-2z" fill="var(--glyph-to)" stroke="none"/><path d="M4 9h16v3H4z" fill="var(--glyph-from)" stroke="none"/><path d="M7 14h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2z" fill="var(--glyph-to)" stroke="none"/>',
   paint:
     '<path d="M12 3a9 9 0 1 0 0 18h1.3a1.8 1.8 0 0 0 1.4-2.9 1.3 1.3 0 0 1 1-2.1H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10Z" fill="#fff" stroke="none"/><circle cx="7.5" cy="11" r="1.4" fill="var(--glyph-from)" stroke="none"/><circle cx="10" cy="7.5" r="1.4" fill="var(--glyph-to)" stroke="none"/><circle cx="15" cy="8" r="1.4" fill="#f3a5dd" stroke="none"/>',
-  "text-editor": '<path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#fff" stroke="none"/><path d="M14 3v5h5" fill="var(--glyph-from)" stroke="none"/><path d="M8 11h8v1.6H8zm0 3.5h8v1.6H8zm0 3.5h5v1.6H8z" fill="var(--glyph-to)" stroke="none"/>',
+  "pixel-art":
+    '<rect x="4" y="4" width="7" height="7" rx="1" fill="#fff" stroke="none"/><rect x="13" y="4" width="7" height="7" rx="1" fill="var(--glyph-from)" stroke="none"/><rect x="4" y="13" width="7" height="7" rx="1" fill="var(--glyph-to)" stroke="none"/><rect x="13" y="13" width="7" height="7" rx="1" fill="#fff" stroke="none"/>',
   code: '<path d="m8.5 6-6 6 6 6v-3.5L6 12l2.5-2.5Zm7 0v3.5L18 12l-2.5 2.5V18l6-6ZM13 4l-3 16h3l3-16z" fill="#fff" stroke="none"/>',
   catalog:
     '<rect x="4" y="4" width="7" height="7" rx="2" fill="#fff" stroke="none"/><rect x="13" y="4" width="7" height="7" rx="2" fill="var(--glyph-from)" stroke="none"/><rect x="4" y="13" width="7" height="7" rx="2" fill="var(--glyph-to)" stroke="none"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff" opacity=".82" stroke="none"/>',
@@ -148,8 +149,8 @@ function appButton(app, placement = "launcher") {
 function renderShortcuts() {
   const shortcuts = document.getElementById("desktop-shortcuts");
   const dock = document.getElementById("dock");
-  const desktopIds = ["browser", "notes", "calculator", "calendar", "paint", "text-editor", "code"];
-  const dockIds = ["browser", "notes", "calculator", "calendar", "paint", "text-editor", "code"];
+  const desktopIds = ["browser", "wordpad", "calculator", "calendar", "paint", "pixel-art", "code"];
+  const dockIds = ["browser", "wordpad", "calculator", "calendar", "paint", "pixel-art", "code"];
 
   shortcuts.replaceChildren(...desktopIds.map(id => appButton(appById.get(id), "desktop")));
   dock.replaceChildren(...dockIds.map(id => appButton(appById.get(id), "dock")));
@@ -164,11 +165,11 @@ function appTemplate(id) {
   if (id === "browser") {
     return { html: '<iframe class="browser-frame" title="Stellar Surf" src="/tabs"></iframe>' };
   }
-  if (id === "notes") return { html: textAppMarkup("Notes", "notes", "Write something down...") };
-  if (id === "text-editor") return { html: textAppMarkup("Text Editor", "text", "Start typing...") };
+  if (id === "wordpad") return { html: textAppMarkup("WordPad", "wordpad", "Start writing...") };
   if (id === "calculator") return { html: calculatorMarkup() };
   if (id === "calendar") return { html: calendarMarkup() };
   if (id === "paint") return { html: paintMarkup() };
+  if (id === "pixel-art") return { html: pixelArtMarkup() };
   if (id === "code") return { html: codingMarkup() };
   if (id === "catalog") return { html: catalogMarkup() };
   return { html: settingsMarkup() };
@@ -209,8 +210,26 @@ function calendarMarkup() {
 
 function paintMarkup() {
   return `<div class="app-padding">
-    <div class="app-toolbar paint-controls"><h3>Paint</h3><label>Color <input type="color" value="#302c61" data-paint-color aria-label="Brush color" /></label><label>Size <input type="range" min="1" max="30" value="5" data-paint-size aria-label="Brush size" /></label><button type="button" data-paint-clear>Clear</button><span class="app-status" data-paint-status aria-live="polite"></span></div>
+    <div class="app-toolbar paint-controls"><h3>Paint</h3><label>Color <input type="color" value="#302c61" data-paint-color aria-label="Brush color" /></label><label>Size <input type="range" min="1" max="30" value="5" data-paint-size aria-label="Brush size" /></label><button type="button" data-paint-erase aria-pressed="false">Eraser</button><button type="button" data-paint-clear>Clear</button><button type="button" data-paint-export>Export PNG</button><span class="app-status" data-paint-status aria-live="polite"></span></div>
     <div class="paint-canvas-wrap"><canvas class="paint-canvas" width="900" height="520" aria-label="Drawing canvas"></canvas></div>
+  </div>`;
+}
+
+function pixelArtMarkup() {
+  return `<div class="app-padding pixel-art-app">
+    <div class="app-toolbar pixel-art-controls">
+      <h3>Pixel Art</h3>
+      <label>Color <input type="color" value="#302c61" data-pixel-color aria-label="Pixel color" /></label>
+      <button type="button" data-pixel-erase aria-pressed="false">Eraser</button>
+      <button type="button" data-pixel-clear>Clear</button>
+      <button type="button" data-pixel-export>Export PNG</button>
+    </div>
+    <div class="pixel-art-stage">
+      <div class="pixel-art-board">
+        <canvas class="pixel-art-canvas" width="16" height="16" aria-label="16 by 16 pixel art canvas. Click or drag to draw."></canvas>
+      </div>
+      <p class="app-status" data-pixel-status aria-live="polite">16 × 16 pixels · Saved on this device</p>
+    </div>
   </div>`;
 }
 
@@ -232,7 +251,7 @@ function catalogMarkup() {
 
 function settingsMarkup() {
   return `<div class="app-padding">
-    <div class="app-toolbar"><h3>Personalize your desktop</h3></div>
+    <div class="app-toolbar"><h3>Settings</h3></div>
     <div class="settings-list">
       <label class="settings-row"><span>Appearance</span><select data-setting="appearance"><option value="dark">Midnight</option><option value="light">Starlight</option></select></label>
       <label class="settings-row"><span>Accent color</span><input data-setting="accent" type="color" value="#8b7bff" aria-label="Accent color" /></label>
@@ -240,6 +259,15 @@ function settingsMarkup() {
       <label class="settings-row"><span>Upload wallpaper</span><input data-wallpaper-upload type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" aria-label="Upload wallpaper" /></label>
       <button class="settings-action" type="button" data-wallpaper-clear>Remove uploaded wallpaper</button>
     </div>
+    <section class="settings-section" aria-labelledby="stellar-surf-settings-title">
+      <h4 id="stellar-surf-settings-title">Stellar Surf</h4>
+      <p>Browser settings for pages opened in Stellar Surf.</p>
+      <div class="settings-list">
+        <label class="settings-row"><span>Proxy engine</span><select data-browser-setting="proxy" aria-label="Proxy engine"><option value="sj">Scramjet (Default)</option><option value="uv">Ultraviolet</option></select></label>
+        <label class="settings-row" data-browser-setting-row="transport"><span>Scramjet protocol</span><select data-browser-setting="transport" aria-label="Scramjet protocol"><option value="epoxy">Epoxy (Default)</option><option value="libcurl">Libcurl</option></select></label>
+      </div>
+      <p class="app-status" data-browser-settings-status aria-live="polite"></p>
+    </section>
     <p class="app-status" data-settings-status aria-live="polite">Preferences and uploaded wallpapers stay in this browser.</p>
   </div>`;
 }
@@ -372,22 +400,32 @@ function updateDock() {
 
 function initializeApp(id, element) {
   if (id === "browser") return;
-  if (id === "notes" || id === "text-editor") initializeTextApp(element);
+  if (id === "wordpad") initializeWordPad(element);
   if (id === "calculator") initializeCalculator(element);
   if (id === "calendar") initializeCalendar(element);
   if (id === "paint") initializePaint(element);
+  if (id === "pixel-art") initializePixelArt(element);
   if (id === "code") initializeCoding(element);
   if (id === "catalog") initializeCatalog(element);
   if (id === "settings") initializeSettings(element);
 }
 
-function initializeTextApp(element) {
+function initializeWordPad(element) {
   const editor = element.querySelector("[data-local-key]");
   const status = element.querySelector(".app-status");
-  const key = editor.dataset.localKey;
-  editor.value = readLocal(key);
+  const savedContent = readLocal("wordpad", null);
+  if (savedContent === null) {
+    const notes = readLocal("notes");
+    const text = readLocal("text");
+    editor.value = [notes, text].filter(Boolean).join("\n\n");
+    if ((notes || text) && !writeLocal("wordpad", editor.value)) {
+      status.textContent = "Could not combine previous writing. Changes may not be saved.";
+    }
+  } else {
+    editor.value = savedContent;
+  }
   editor.addEventListener("input", () => {
-    status.textContent = writeLocal(key, editor.value) ? "Saved on this device" : "Could not save. Browser storage may be full.";
+    status.textContent = writeLocal("wordpad", editor.value) ? "Saved on this device" : "Could not save. Browser storage may be full.";
   });
 }
 
@@ -508,11 +546,11 @@ function initializeCalendar(element) {
     const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1);
     const offset = (firstDay.getDay() + 6) % 7;
     const dayCount = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 0).getDate();
-    const days = ["M", "T", "W", "T", "F", "S", "S"].map(day => `<span class="calendar-day-name">${day}</span>`);
-    for (let blank = 0; blank < offset; blank++) days.push('<span class="calendar-day"></span>');
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => `<span class="calendar-day-name">${day}</span>`);
+    for (let blank = 0; blank < offset; blank++) days.push('<span class="calendar-day empty" aria-hidden="true"></span>');
     for (let day = 1; day <= dayCount; day++) {
       const isToday = day === now.getDate() && shownMonth.getMonth() === now.getMonth() && shownMonth.getFullYear() === now.getFullYear();
-      days.push(`<span class="calendar-day${isToday ? " today" : ""}">${day}</span>`);
+      days.push(`<span class="calendar-day${isToday ? " today" : ""}"><span class="calendar-date-number">${day}</span></span>`);
     }
     grid.innerHTML = days.join("");
 
@@ -563,6 +601,7 @@ function initializePaint(element) {
   const context = canvas.getContext("2d");
   const colorInput = element.querySelector("[data-paint-color]");
   const sizeInput = element.querySelector("[data-paint-size]");
+  const eraseButton = element.querySelector("[data-paint-erase]");
   const status = element.querySelector("[data-paint-status]");
   const saved = readLocal("paint-canvas");
   context.fillStyle = "#ffffff";
@@ -576,6 +615,7 @@ function initializePaint(element) {
     image.src = saved;
   }
   let drawing = false;
+  let erasing = false;
 
   function point(event) {
     const rect = canvas.getBoundingClientRect();
@@ -585,24 +625,26 @@ function initializePaint(element) {
     };
   }
 
+  function applyBrush() {
+    context.lineWidth = Number(sizeInput.value);
+    context.lineCap = "round";
+    context.strokeStyle = erasing ? "#ffffff" : colorInput.value;
+  }
+
   canvas.addEventListener("pointerdown", event => {
     drawing = true;
     canvas.setPointerCapture(event.pointerId);
     const current = point(event);
     context.beginPath();
     context.moveTo(current.x, current.y);
-    context.lineWidth = Number(sizeInput.value);
-    context.lineCap = "round";
-    context.strokeStyle = colorInput.value;
+    applyBrush();
     context.lineTo(current.x + 0.1, current.y + 0.1);
     context.stroke();
   });
   canvas.addEventListener("pointermove", event => {
     if (!drawing) return;
     const current = point(event);
-    context.lineWidth = Number(sizeInput.value);
-    context.lineCap = "round";
-    context.strokeStyle = colorInput.value;
+    applyBrush();
     context.lineTo(current.x, current.y);
     context.stroke();
   });
@@ -613,10 +655,127 @@ function initializePaint(element) {
   };
   canvas.addEventListener("pointerup", stopDrawing);
   canvas.addEventListener("pointercancel", stopDrawing);
+  eraseButton.addEventListener("click", () => {
+    erasing = !erasing;
+    eraseButton.setAttribute("aria-pressed", String(erasing));
+    status.textContent = erasing ? "Eraser selected" : "Brush selected";
+  });
   element.querySelector("[data-paint-clear]").addEventListener("click", () => {
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, canvas.width, canvas.height);
     status.textContent = writeLocal("paint-canvas", canvas.toDataURL("image/png")) ? "Canvas cleared" : "Could not save canvas.";
+  });
+  element.querySelector("[data-paint-export]").addEventListener("click", () => {
+    const link = document.createElement("a");
+    try {
+      link.href = canvas.toDataURL("image/png");
+      link.download = "stellar-painting.png";
+      document.body.append(link);
+      link.click();
+      status.textContent = "PNG exported.";
+    } catch (error) {
+      status.textContent = "Could not export the drawing.";
+      console.error("StellarOS could not export the painting:", error);
+    } finally {
+      link.remove();
+    }
+  });
+}
+
+function initializePixelArt(element) {
+  const canvas = element.querySelector(".pixel-art-canvas");
+  const context = canvas.getContext("2d");
+  const colorInput = element.querySelector("[data-pixel-color]");
+  const eraseButton = element.querySelector("[data-pixel-erase]");
+  const status = element.querySelector("[data-pixel-status]");
+  const pixelCount = canvas.width * canvas.height;
+  const pixels = Array(pixelCount).fill("#ffffff");
+  const saved = readLocal("pixel-art");
+
+  if (saved) {
+    try {
+      const savedPixels = JSON.parse(saved);
+      if (!Array.isArray(savedPixels) || savedPixels.length !== pixelCount || savedPixels.some(color => typeof color !== "string" || !/^#[\da-f]{6}$/i.test(color))) {
+        throw new Error("Saved pixel art has an invalid format.");
+      }
+      pixels.splice(0, pixelCount, ...savedPixels);
+    } catch (error) {
+      status.textContent = "Saved pixel art could not be loaded.";
+      console.error("StellarOS could not load saved pixel art:", error);
+    }
+  }
+
+  function drawAllPixels() {
+    for (let index = 0; index < pixelCount; index++) {
+      context.fillStyle = pixels[index];
+      context.fillRect(index % canvas.width, Math.floor(index / canvas.width), 1, 1);
+    }
+  }
+
+  function savePixels() {
+    status.textContent = writeLocal("pixel-art", JSON.stringify(pixels)) ? "Saved on this device" : "Could not save pixel art.";
+  }
+
+  function paintPixel(event) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((event.clientX - rect.left) / rect.width) * canvas.width)));
+    const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * canvas.height)));
+    const index = y * canvas.width + x;
+    const color = erasing ? "#ffffff" : colorInput.value;
+    if (pixels[index] === color) return;
+    pixels[index] = color;
+    context.fillStyle = color;
+    context.fillRect(x, y, 1, 1);
+  }
+
+  let drawing = false;
+  let erasing = false;
+  context.imageSmoothingEnabled = false;
+  drawAllPixels();
+
+  canvas.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    drawing = true;
+    canvas.setPointerCapture(event.pointerId);
+    paintPixel(event);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (drawing) paintPixel(event);
+  });
+  const stopDrawing = () => {
+    if (!drawing) return;
+    drawing = false;
+    savePixels();
+  };
+  canvas.addEventListener("pointerup", stopDrawing);
+  canvas.addEventListener("pointercancel", stopDrawing);
+
+  eraseButton.addEventListener("click", () => {
+    erasing = !erasing;
+    eraseButton.setAttribute("aria-pressed", String(erasing));
+    status.textContent = erasing ? "Eraser selected" : "Pencil selected";
+  });
+  element.querySelector("[data-pixel-clear]").addEventListener("click", () => {
+    pixels.fill("#ffffff");
+    drawAllPixels();
+    savePixels();
+  });
+  element.querySelector("[data-pixel-export]").addEventListener("click", () => {
+    const link = document.createElement("a");
+    try {
+      link.href = canvas.toDataURL("image/png");
+      link.download = "stellar-pixel-art.png";
+      document.body.append(link);
+      link.click();
+      status.textContent = "PNG exported.";
+    } catch (error) {
+      status.textContent = "Could not export pixel art.";
+      console.error("StellarOS could not export pixel art:", error);
+    } finally {
+      link.remove();
+    }
   });
 }
 
@@ -864,9 +1023,29 @@ function initializeSettings(element) {
   const upload = element.querySelector("[data-wallpaper-upload]");
   const clearWallpaper = element.querySelector("[data-wallpaper-clear]");
   const status = element.querySelector("[data-settings-status]");
+  const proxyEngine = element.querySelector('[data-browser-setting="proxy"]');
+  const scramjetProtocol = element.querySelector('[data-browser-setting="transport"]');
+  const protocolRow = element.querySelector('[data-browser-setting-row="transport"]');
+  const browserSettingsStatus = element.querySelector("[data-browser-settings-status]");
   appearance.value = readLocal("appearance", "dark");
   accent.value = readLocal("accent", "#8b7bff");
   wallpaper.value = readLocal("wallpaper", "aurora");
+  proxyEngine.value = store.get("proxy") === "uv" ? "uv" : "sj";
+  scramjetProtocol.value = store.get("transport") === "libcurl" ? "libcurl" : "epoxy";
+  protocolRow.hidden = proxyEngine.value !== "sj";
+  proxyEngine.addEventListener("change", () => {
+    store.set("proxy", proxyEngine.value);
+    if (store.get("proxy") !== proxyEngine.value) {
+      browserSettingsStatus.textContent = "Could not save the proxy engine setting.";
+      return;
+    }
+    protocolRow.hidden = proxyEngine.value !== "sj";
+    browserSettingsStatus.textContent = `Saved. New pages in Stellar Surf will use ${proxyEngine.value === "sj" ? "Scramjet" : "Ultraviolet"}.`;
+  });
+  scramjetProtocol.addEventListener("change", () => {
+    store.set("transport", scramjetProtocol.value);
+    browserSettingsStatus.textContent = store.get("transport") === scramjetProtocol.value ? "Saved. Reload Stellar Surf to apply the protocol." : "Could not save the Scramjet protocol setting.";
+  });
   if (!wallpaper.value) wallpaper.value = "aurora";
   if (wallpaper.value === "custom") {
     applyAppearance().catch(error => {

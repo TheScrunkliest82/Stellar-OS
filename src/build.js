@@ -977,7 +977,7 @@ function applyTabAttr(source, attr) {
 // fixed rather than per build.
 const PROXY_CHOICE_VALUES = { uv: "k3d", sj: "w9p" };
 const PROXY_CHOICE_LITERAL = /(["'`])(uv|sj)\1/g;
-const PROXY_CHOICE_COUNTS = { js: 9, html: 2 };
+const PROXY_CHOICE_COUNTS = { js: 17, html: 2 };
 
 function applyProxyChoiceValues(source) {
   let count = 0;
