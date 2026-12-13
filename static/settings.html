@@ -400,13 +400,12 @@
             </div>
             <div class="settings-item">
               <div class="settings-item-info">
-                <h3>Framework</h3>
-                <p>
-                  Choose the <an>pro</an>xy you want to use.
-                </p>
+                <h3>Proxy Engine</h3>
+                <p>Choose Scramjet or Ultraviolet for proxied pages.</p>
               </div>
               <div class="settings-item-control">
-                <select id="pChange">
+                <label for="pChange">Proxy Engine</label>
+                <select id="pChange" aria-label="Proxy Engine">
                   <option value="sj">Scramjet (Default)</option>
                   <option value="uv">Ultraviolet</option>
                 </select>
@@ -414,12 +413,12 @@
             </div>
             <div class="settings-item" data-sj-only style="display:none;">
               <div class="settings-item-info">
-                <h3>Transport</h3>
-                <p>Choose how Scramjet moves traffic.</p>
+                <h3>Scramjet Protocol</h3>
+                <p>Choose how Scramjet connects to the Wisp server.</p>
               </div>
               <div class="settings-item-control">
-                <label>Transport</label>
-                <select id="transport-dropdown">
+                <label for="transport-dropdown">Scramjet Protocol</label>
+                <select id="transport-dropdown" aria-label="Scramjet Protocol">
                   <option value="epoxy">Epoxy (Default)</option>
                   <option value="libcurl">Libcurl</option>
                 </select>
@@ -436,8 +435,8 @@
               </div>
             </div>
             <div class="settings-item settings-item-plain" data-uv-only style="display:none;">
-                <h3>Transport</h3>
-                <p id="transport-note">Transport and Wisp server options apply to Scramjet. Select Scramjet under Framework to configure them.</p>
+                <h3>Scramjet Protocol</h3>
+                <p id="transport-note">Scramjet protocol and Wisp server options are available when Scramjet is selected as the proxy engine.</p>
             </div>
         </section>
 

@@ -883,12 +883,6 @@ button {
    color: var(--text-faint);
 }
 
-.launcher-hint {
-   margin: 16px 0 0;
-   color: var(--text-faint);
-   font-size: 11px;
-   text-align: center;
-}
 
 .empty-state {
    grid-column: 1 / -1;

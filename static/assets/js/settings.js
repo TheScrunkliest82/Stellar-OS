@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pChangeElement.addEventListener("change", function () {
       store.set("proxy", this.value);
       syncProxyCards(this.value);
+      window.location.reload();
     });
     pChangeElement.value = store.get("proxy") || "sj";
   }
