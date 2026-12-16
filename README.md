@@ -4,7 +4,7 @@
 
 Stellar OS Includes several apps such as, Paint, Webpage Studio, and Stellar Surf.
 
-Stellar Surf - Bypass Web Filters such as Lightspeed
+Stellar Surf - Bypass Web Filters
 
 ## Starting
 
